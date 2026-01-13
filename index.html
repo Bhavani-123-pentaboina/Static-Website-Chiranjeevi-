@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Megastar Chiranjeevi - Telugu Cinema Legend</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #e63946;
+            --secondary: #ff8800;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --accent: #ffd166;
+            --text: #333333;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: #f5f5f5;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Roboto Slab', serif;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(rgba(26, 26, 46, 0.9), rgba(26, 26, 46, 0.95)), url('https://images.unsplash.com/photo-1542204165-65bf26472b9b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            color: var(--accent);
+            font-size: 2.2rem;
+        }
+        
+        .logo h1 {
+            color: white;
+            font-size: 1.8rem;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            left: 0;
+            bottom: -5px;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1595769812725-4c6564f7528b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+            margin-bottom: 60px;
+        }
+        
+        .hero h2 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: #ddd;
+        }
+        
+        .highlight {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Movies Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background: var(--primary);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .movies-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .movie-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .movie-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .movie-img {
+            height: 200px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .movie-content {
+            padding: 20px;
+        }
+        
+        .movie-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .movie-year {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .movie-rating {
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .movie-rating i {
+            margin-right: 3px;
+        }
+        
+        .movie-desc {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+        
+        /* About Section */
+        .about {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0;
+            margin-bottom: 60px;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-img {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+        
+        /* Awards Section */
+        .awards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .award-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .award-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .award-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .award-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+            padding-right: 20px;
+        }
+        
+        .footer-col h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .footer-col p {
+            color: #bbb;
+            margin-bottom: 20px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-img, .about-text {
+                width: 100%;
+            }
+            
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--dark);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .footer-col {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-film logo-icon"></i>
+                <h1>Chiranjeevi<span>Movies</span></h1>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="mainNav">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#movies">Movies</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#awards">Awards</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Megastar Chiranjeevi</h2>
+            <p>The legendary actor of <span class="highlight">Telugu cinema</span> with over <span class="highlight">150 films</span> spanning four decades. Known for his dynamic acting, dancing skills, and charismatic screen presence.</p>
+            <a href="#movies" class="btn">Explore Movies</a>
+        </div>
+    </section>
+
+    <!-- Movies Section -->
+    <section id="movies">
+        <div class="container">
+            <div class="section-title">
+                <h2>Iconic Movies</h2>
+            </div>
+            
+            <div class="movies-container" id="moviesContainer">
+                <!-- Movies will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="https://th.bing.com/th/id/OIP._39YQTJNSE_902Vtw6YNeQHaGE?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Chiranjeevi">
+                </div>
+                <div class="about-text">
+                    <h2>About Megastar</h2>
+                    <p>Konidela Chiranjeevi is an Indian actor, film producer and former politician who works predominantly in Telugu cinema. He is regarded as one of the most successful and influential actors in the history of Indian cinema.</p>
+                    <p>Chiranjeevi made his debut in 1978 with the film <em>Pranam Khareedu</em> and went on to star in numerous blockbuster films. He is known for his versatility, having portrayed a wide range of characters from action heroes to dramatic roles.</p>
+                    <p>In 2023, he received the Padma Vibhushan, India's second-highest civilian award, for his contributions to Indian cinema. He has also received numerous state and national awards throughout his career.</p>
+                    <a href="#awards" class="btn">View Awards</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section id="awards">
+        <div class="container">
+            <div class="section-title">
+                <h2>Awards & Honors</h2>
+            </div>
+            
+            <div class="awards-container">
+                <div class="award-card">
+                    <div class="award-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Padma Vibhushan</h3>
+                    <p>India's second-highest civilian award, awarded in 2023 for his contributions to Indian cinema.</p>
+                </div>
+                
+                <div class="award-card">
+                    <div class="award-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Filmfare Awards</h3>
+                    <p>Won 4 Filmfare Awards South and received the Filmfare Lifetime Achievement Award in 2015.</p>
+                </div>
+                
+                <div class="award-card">
+                    <div class="award-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Nandi Awards</h3>
+                    <p>Received 9 Nandi Awards from the Government of Andhra Pradesh for his performances.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>Chiranjeevi Movies</h3>
+                    <p>Celebrating the legendary career of Megastar Chiranjeevi in Telugu cinema. This tribute site showcases his iconic films, awards, and contributions to Indian cinema.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#movies">Movies</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#awards">Awards</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <div class="footer-links">
+                        <ul>
+                            <li><i class="fas fa-map-marker-alt"></i> Hyderabad, Telangana, India</li>
+                            <li><i class="fas fa-envelope"></i> info@chiranjeevifilms.com</li>
+                            <li><i class="fas fa-phone"></i> +91 9876543210</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Chiranjeevi Movies. All rights reserved. | Designed as a tribute to Megastar Chiranjeevi</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Movie data
+        const movies = [
+            {
+                title: "Indra",
+                year: 2002,
+                rating: 4.5,
+                description: "A powerful action drama where Chiranjeevi plays dual roles as father and son, fighting against political corruption.",
+                image: "https://tse2.mm.bing.net/th/id/OIP.7p69Gcmc7aQ4zPrb3ZvYvgHaEK?pid=Api&P=0&h=180"
+            },
+            {
+                title: "Shankar Dada MBBS",
+                year: 2004,
+                rating: 4.3,
+                description: "A Telugu adaptation of the Bollywood hit Munnabhai MBBS, with Chiranjeevi as a don who pretends to be a doctor.",
+                image: "https://tse1.mm.bing.net/th/id/OIP.7Ywu0NyXospY_cu1S0M6BQHaEK?pid=Api&P=0&h=180"
+            },
+            {
+                title: "Gangleader",
+                year: 1991,
+                rating: 4.7,
+                description: "A cult classic where Chiranjeevi plays a college student who fights against campus corruption and injustice.",
+                image: "https://th.bing.com/th/id/OIP.qUYiScxIMd1r7UW3NE3vNQHaEK?w=297&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+            },
+            {
+                title: "Daddy",
+                year: 2019,
+                rating: 4.6,
+                description: "A former gangster reforms his life to become a responsible father and secure a better future for his daughter.",
+                image: "https://th.bing.com/th/id/OIP.TaF1x0MgFScu2pfq7KknngHaEH?w=326&h=181&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+            },
+            {
+                title: "Khaidi No. 150",
+                year: 2017,
+                rating: 4.4,
+                description: "Chiranjeevi's comeback film after a decade, a remake of the Tamil film Kaththi about water theft.",
+                image: "https://th.bing.com/th/id/OIP.VCqbmhYwGrRDlDue4DJQhwHaDN?w=327&h=151&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+            },
+            {
+                title: "Tagore",
+                year: 2003,
+                rating: 4.8,
+                description: "Chiranjeevi plays a retired army officer who becomes a vigilante to eliminate corruption in society and government systems.",
+                image: "https://www.justwatch.com/images/backdrop/12268058/s1440/tagore"
+            },
+            {
+                title: "Mana Shankara vara Prasad Garu",
+                year: 2026,
+                rating: 4.2,
+                description: "A village-based drama where Chiranjeevi portrays a simple and kind-hearted man who gradually becomes a voice for the oppressed.",
+                image: "https://th.bing.com/th/id/OIF.l1dlIpg6upAh1ei6vVGgtg?w=320&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+            },
+            {
+                title: "Mutha Mestri",
+                year: 1993,
+                rating: 4.2,
+                description: "A powerful labor leader rises from the working class to fight political corruption and protect workers’ rights.",
+                image: "https://images.plex.tv/photo?size=large-1280&url=https:%2F%2Fmetadata-static.plex.tv%2Fb%2Fgracenote%2Fb9b32b20796129df737416cd3b9252a3.jpg"
+            },
+            {
+                title: "Stalin",
+                year: 2006,
+                rating: 4.5,
+                description: "An ex-army man runs a selfless service network to help people in distress when the system fails them.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZl8Cb3TgEITXT5AkWpFsmvG8vnSyNWpe8yA&s"
+            },
+            {
+                title: "Sneham Kosam",
+                year: 1999,
+                rating: 4.5,
+                description: "A caring elder brother sacrifices his personal happiness to protect and raise his sister.",
+                image: "https://th.bing.com/th/id/OIP.4BYbQFwSGBTf6dMeI4Yz7QHaEK?w=284&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+            },  
+            {
+                title: "Garana Mogudu",
+                year: 1992,
+                rating: 4.5,
+                description: "A bold mechanic challenges a ruthless woman industrialist and stands up for workers’ dignity.",
+                image: "https://th.bing.com/th/id/OIP.PPHVFQs611a1Y802y6Su4AHaEK?w=261&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+            },
+             {
+                title: "Jagadeka veerudu Atiloka Sundari",
+                year: 1990,
+                rating: 4.5,
+                description: "A fearless man falls in love with a celestial woman while safeguarding a divine ring from evil forces.",
+                image: "https://th.bing.com/th/id/OIP.pcXdDT75TNjuZO2iuBtOjwHaEK?w=277&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+            }
+        ];
+
+        // DOM elements
+        const moviesContainer = document.getElementById('moviesContainer');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+
+        // Load movies
+        function loadMovies() {
+            moviesContainer.innerHTML = '';
+            
+            movies.forEach(movie => {
+                const movieCard = document.createElement('div');
+                movieCard.className = 'movie-card';
+                
+                // Create stars for rating
+                let stars = '';
+                for (let i = 1; i <= 5; i++) {
+                    if (i <= Math.floor(movie.rating)) {
+                        stars += '<i class="fas fa-star"></i>';
+                    } else if (i === Math.ceil(movie.rating) && movie.rating % 1 !== 0) {
+                        stars += '<i class="fas fa-star-half-alt"></i>';
+                    } else {
+                        stars += '<i class="far fa-star"></i>';
+                    }
+                }
+                
+                movieCard.innerHTML = `
+                    <div class="movie-img" style="background-image: url('${movie.image}')"></div>
+                    <div class="movie-content">
+                        <h3>${movie.title}</h3>
+                        <span class="movie-year">${movie.year}</span>
+                        <div class="movie-rating">
+                            ${stars} <span>${movie.rating}/5</span>
+                        </div>
+                        <p class="movie-desc">${movie.description}</p>
+                    </div>
+                `;
+                
+                moviesContainer.appendChild(movieCard);
+            });
+        }
+
+        // Toggle mobile menu
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a link
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            loadMovies();
+            
+            // Add active class to nav links based on scroll position
+            window.addEventListener('scroll', () => {
+                let current = '';
+                const sections = document.querySelectorAll('section');
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (pageYOffset >= (sectionTop - 100)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
